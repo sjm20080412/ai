@@ -130,7 +130,10 @@ def generate_rag_answer(query: str, retrieved_rows: list[dict], api_key: str) ->
         contents=prompt,
     )
     return response.text or "模型未回傳文字內容，請稍後再試。"
-
+def ask_bot(query: str) -> str:
+    df = load_knowledge_base(CSV_FILE_PATH)
+    retrieved_rows = retrieve_relevant_rows(df, query, top_k=3)
+    return generate_rag_answer(query, retrieved_rows, GEMINI_API_KEY)
 
 # ==============================================================================
 # 【區塊 6：主程式測試流程】
@@ -155,4 +158,5 @@ if __name__ == "__main__":
         # 步驟 2 & 3：增強並生成白話回答（A + G）
         reply = generate_rag_answer(user_query, found_rows, GEMINI_API_KEY)
         print("\n[系統回覆]\n" + reply)
+
 
