@@ -28,7 +28,7 @@ import pandas as pd
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 if not GEMINI_API_KEY:
     # 【備用金鑰填入處】本機測試可暫時填入 "AIzaSy..."；正式交接／部署請留空 ""
-    GEMINI_API_KEY = "AQ.Ab8RN6LLU_CqOu_cVVaIwskmw3ls73g0sFr3g8QO4hwJrYHUhw"
+    GEMINI_API_KEY = "AQ.Ab8RN6J3YH0PuMR5T0n-wTFDy0wyksCV0gM0gPyw_Fz-RvmYQg"
 
 BASE_DIR = Path(__file__).resolve().parent
 CSV_FILE_PATH = BASE_DIR / "資訊報告data.csv"
